@@ -11,7 +11,7 @@ The contract between modules. Change it together with the code.
 ## Page
 - `clay.js` builds one mesh out of displaced simple shapes with colours in the vertices, `people.js` and `things.js` are the models, `scene.js` the room, the camera, the spit and the stains, `face.js` the mirror (a second scene in a corner of the same canvas).
 - `audio.js` sound, `ui.js` signs and sheets, `save.js` localStorage, IndexedDB and save codes, `main.js` input and the loop.
-- `window.__pw`: `app`, `game`, `scene`, `ui`, `start`, `step(dt)`, `down`, `up`, `aimAt`, `ready`, `held`. Address options for tests: `?new` (no save), `?manual` (the test moves the clock), `?px=0.2` (fewer pixels), `?shadows=0`, `?rest=ms`.
+- `window.__pw`: `app`, `game`, `scene`, `ui`, `start`, `step(dt)`, `down`, `up`, `aimAt`, `ready`, `held`. Address options for tests: `?new` (no save), `?manual` (the test moves the clock), `?px=0.2` (fewer pixels), `?shadows=0`, `?plain` (no smoothing of edges), `?rest=ms`.
 
 ## Frames
 - A round is 12 pictures a second while nothing but poses move, because the look is stop motion. Holding, flying and moving targets draw every frame of the screen.

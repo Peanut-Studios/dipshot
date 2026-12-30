@@ -26,6 +26,7 @@ echo "build/web: ${size} KB"
 [ "$size" -lt 10240 ] || { echo "web build over 10 MB"; exit 1; }
 
 echo "== browser smoke test (bot clicks through a whole run)"
-node tests/smoke.mjs build/web first & a=$!; node tests/smoke.mjs build/web whole & b=$!; wait $a; wait $b
+node tests/smoke.mjs build/web first   # a real mouse at normal speed: it needs the computer for itself
+node tests/smoke.mjs build/web whole
 
 echo "VERIFY PASS"

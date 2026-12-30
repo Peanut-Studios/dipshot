@@ -9,8 +9,8 @@ import { MOUTH, G, speed, windAt, offset, targetAt, height, YAW, PITCH, FILL } f
 
 const V = new THREE.Vector3(); const UP = new THREE.Vector3(0, 1, 0); const ease = (t) => t * t * (3 - 2 * t); const DOTS = 13;
 export class Scene {
-  constructor(canvas, { shadows = true } = {}) {
-    this.r = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); const r = this.r; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.12; r.shadowMap.enabled = shadows; r.shadowMap.type = THREE.PCFShadowMap; r.shadowMap.autoUpdate = false; r.autoClear = false; this.size = [1280, 720];
+  constructor(canvas, { shadows = true, plain = false } = {}) {
+    this.r = new THREE.WebGLRenderer({ canvas, antialias: !plain, powerPreference: 'high-performance' }); const r = this.r; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.12; r.shadowMap.enabled = shadows; r.shadowMap.type = THREE.PCFShadowMap; r.shadowMap.autoUpdate = false; r.autoClear = false; this.size = [1280, 720];
     this.s = new THREE.Scene(); const pm = new THREE.PMREMGenerator(r); this.env = pm.fromScene(new RoomEnvironment(), 0.04).texture; pm.dispose(); for (const m of [mats().brass, mats().glass]) m.envMap = this.env; this.cam = new THREE.PerspectiveCamera(46, 16 / 9, 0.1, 60); this.time = 0; this.step = 0; this.look = { x: 0, y: 1.6, z: 0 }; this.room = null;
     this.hemi = new THREE.HemisphereLight('#fff2dc', '#7a5a4a', 1.15); this.sun = new THREE.DirectionalLight('#ffe6c0', 2.6); this.sun.castShadow = true; const sh = this.sun.shadow; sh.mapSize.set(2048, 2048); sh.radius = 5; sh.bias = -0.0006; sh.normalBias = 0.03; this.glow = new THREE.PointLight('#ffb861', 14, 9, 1.8); this.s.add(this.hemi, this.sun, this.sun.target, this.glow);
     // your spit: a blob, its drops, and its shadow on the floor
