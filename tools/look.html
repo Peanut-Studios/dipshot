@@ -1,0 +1,7 @@
+<!DOCTYPE html><meta charset="utf-8"><title>look</title><script type="importmap">{"imports":{"three":"/game/vendor/three/three.module.js"}}</script><style>body{margin:0;background:#000}canvas{display:block}</style><canvas id="c"></canvas>
+<script type="module">
+import { Scene } from '/game/js/scene.js'; import { Game } from '/game/js/logic.js'; import { ROOMS } from '/game/js/rooms.js';
+const q = new URLSearchParams(location.search); const s = new Scene(document.getElementById('c')); s.resize(innerWidth, innerHeight, 1); const g = new Game(); ROOMS.forEach((r) => { g.rooms[r.id] = { spurs: 1, cash: 0, last: 0 }; });
+window.show = (id, n, o = {}) => { g.start(id); g.round.n = n; g.set(); s.enter(g.round.room); s.set(g.round); s.drop = 0; g.round.t = o.t ?? 1.2; s.face.wear(o.wear || g.wear); s.mirror = { x: 20, y: innerHeight - 220, w: 200, h: 200 }; s.face.puff = o.puff || 0; if (o.mood) s.face.say(o.mood, 9); for (let i = 0; i < 6; i++) s.tick(0.09, g.round.t, 3); s.face.tick(0.001, o.puff || 0, { x: 0.3, y: 0.3 }); s.arc({ yaw: 0.05, pitch: 0.5 }, 0.9, !o.plain); s.draw(); return s.calls; };
+document.body.dataset.ready = 1;
+</script>
