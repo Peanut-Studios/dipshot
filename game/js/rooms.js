@@ -9,7 +9,7 @@ export const ROOMS = [
     things: [
       { k: 'rug', x: 0.2, z: -5.4, w: 3, d: 3.6, c: '#a8472f' },
       { k: 'counter', x: 0, z: -8.1, w: 5, id: 'bar' }, { k: 'shelf', x: 1.3, y: 1.75, z: -9.2, w: 2, id: 'bottles' }, { k: 'shelf', x: -1.5, y: 1.75, z: -9.2, w: 1.6, id: 'bottles' },
-      { k: 'man', x: 1.5, z: -8.65, id: 'barkeep', shirt: '#efe3cc', vest: '#3f6f6a', skin: '#e0a078', mo: 'bar', name: 'Otis' },
+      { k: 'man', x: 0, z: -8.65, id: 'barkeep', m: { k: 'tend', A: 1.8, T: 11 }, shirt: '#efe3cc', vest: '#3f6f6a', skin: '#e0a078', mo: 'bar', name: 'Otis' },
       { k: 'moose', x: 0, y: 2.75, z: -9.3, id: 'moose', dare: 'moose' },
       { k: 'table', x: -2.35, z: -4.7, id: 'table' }, { k: 'man', x: -2.95, z: -5.0, sit: 1, face: 0.8, id: 'dutch', shirt: '#b5532f', skin: '#d99168', beard: '#e9dfca', hat: 'slouch', hatc: '#5b3b26', asleep: 1, dare: 'nap', part: 'hat', name: 'Dutch' },
       { k: 'bottle', x: -2.1, y: 0.78, z: -4.55, id: 'whiskey', dare: 'whiskey' },
@@ -26,7 +26,7 @@ export const ROOMS = [
     look: { floor: '#7f8f86', wall: '#4f8582', trim: '#e6c9a0', sky: '#bfe3e6', sun: '#fff0d2', fill: '#6fa0a4' },
     things: [
       { k: 'rug', x: 0, z: -6, w: 3.4, d: 4.4, c: '#d9a441' }, { k: 'fan', x: 0, y: 3.75, z: -5 },
-      { k: 'counter', x: 1.6, z: -9.0, w: 4, id: 'bar' }, { k: 'shelf', x: 1.8, y: 1.8, z: -10, w: 3, id: 'bottles' }, { k: 'man', x: 0.7, z: -9.55, id: 'barkeep', shirt: '#f0e2c4', vest: '#8d3b34', skin: '#8a5636', mo: 'walrus', name: 'Mr. Bell' }, { k: 'mug', x: 2.9, y: 1.06, z: -8.95, id: 'beer', dare: 'beer' },
+      { k: 'counter', x: 1.6, z: -9.0, w: 4, id: 'bar' }, { k: 'shelf', x: 1.8, y: 1.8, z: -10, w: 3, id: 'bottles' }, { k: 'man', x: 1.6, z: -9.55, id: 'barkeep', m: { k: 'tend', A: 1.3, T: 10 }, shirt: '#f0e2c4', vest: '#8d3b34', skin: '#8a5636', mo: 'walrus', name: 'Mr. Bell' }, { k: 'mug', x: 2.9, y: 1.06, z: -8.95, id: 'beer', dare: 'beer' },
       { k: 'table', x: 2.75, z: -5.6, id: 'table' }, { k: 'man', x: 3.35, z: -5.9, sit: 1, face: -0.8, id: 'nell', shirt: '#b8436a', skin: '#efb48e', hair: '#d8743a', gown: 1, name: 'Nell' }, { k: 'candle', x: 2.6, y: 0.78, z: -5.45, id: 'candle', dare: 'candle' },
       { k: 'post', x: -1.9, z: -6.6 }, { k: 'frame', x: -2.6, y: 2.1, z: -10.15, w: 0.8, h: 1.1, id: 'wanted', kind: 'wanted', dare: 'wanted' },
       { k: 'window', side: -1, x: -4, y: 1.9, z: -4.6, w: 1.7, h: 1.4 }, { k: 'window', side: 1, x: 4, y: 1.9, z: -7.4, w: 1.4, h: 1.4 }, { k: 'barrel', x: -3.4, z: -8.6 }, { k: 'crate', x: -3.3, z: -7.4, id: 'crate' }, { k: 'lamp', x: 2.2, y: 3.2, z: -8.2 },
@@ -43,8 +43,8 @@ export const ROOMS = [
       { k: 'rug', x: 0, z: -5.6, w: 4.4, d: 3.4, c: '#2f5d50' },
       { k: 'table', x: 0, z: -5.4, r: 0.85, id: 'table', felt: 1 }, { k: 'chips', x: 0, y: 0.78, z: -5.4, id: 'pot', dare: 'pot' },
       { k: 'man', x: -1.15, z: -5.7, sit: 1, face: 1.2, id: 'slim', shirt: '#4d6fa0', skin: '#e3a57c', hat: 'cowboy', hatc: '#d9c39a', mo: 'thin', name: 'Slim' }, { k: 'man', x: 1.15, z: -5.7, sit: 1, face: -1.2, id: 'doc', shirt: '#2b2b33', vest: '#8f7a3c', skin: '#f0c19c', hat: 'cowboy', hatc: '#26222a', mo: 'handle', dare: 'cheat', part: 'hat', name: 'Doc Ames' }, { k: 'man', x: 0.1, z: -6.55, sit: 1, face: 0, id: 'big', size: 1.12, shirt: '#c9803a', skin: '#7a4a30', beard: '#2c211c', name: 'Big Amos' },
-      { k: 'counter', x: 0, z: -9.6, w: 5.6, id: 'bar' }, { k: 'shelf', x: -1.6, y: 1.8, z: -10.4, w: 2, id: 'bottles' }, { k: 'shelf', x: 1.6, y: 1.8, z: -10.4, w: 2, id: 'bottles' }, { k: 'man', x: -1.7, z: -10.1, id: 'barkeep', shirt: '#efe3cc', vest: '#2f5d50', skin: '#e6ad86', hair: '#4a2f22', name: 'June' },
-      { k: 'frame', x: 0, y: 2.5, z: -10.55, w: 1.3, h: 1, id: 'dogs', kind: 'dogs' }, { k: 'barrel', x: 3.6, z: -8.8 }, { k: 'post', x: -3, z: -7.8 }, { k: 'post', x: 3, z: -7.8 }, { k: 'lamp', x: 0, y: 2.95, z: -5.4 }, { k: 'window', side: -1, x: -4.3, y: 1.9, z: -5, w: 1.4, h: 1.3 },
+      { k: 'counter', x: 0, z: -9.6, w: 5.6, id: 'bar' }, { k: 'shelf', x: -1.6, y: 1.8, z: -10.4, w: 2, id: 'bottles' }, { k: 'shelf', x: 1.6, y: 1.8, z: -10.4, w: 2, id: 'bottles' }, { k: 'man', x: 0, z: -10.1, id: 'barkeep', m: { k: 'tend', A: 2, T: 12 }, shirt: '#efe3cc', vest: '#2f5d50', skin: '#e6ad86', hair: '#4a2f22', name: 'June' },
+      { k: 'frame', x: 0, y: 2.5, z: -10.55, w: 1.3, h: 1, id: 'dogs', kind: 'dogs' }, { k: 'barrel', x: 3.6, z: -8.8 }, { k: 'post', x: -3, z: -7.8 }, { k: 'post', x: 3, z: -7.8 }, { k: 'lamp', x: 0, y: 3.45, z: -5.4 }, { k: 'window', side: -1, x: -4.3, y: 1.9, z: -5, w: 1.4, h: 1.3 },
     ],
     shots: [
       { x: 2.3, z: -5.2, R: 0.38 }, { x: -2.2, z: -6.4, R: 0.36, wind: 3 }, { x: 0, z: -8.2, R: 0.38 }, { x: 1.1, z: -7.7, R: 0.36, wind: -4 },
@@ -62,7 +62,8 @@ export const ROOMS = [
       { k: 'crate', x: 0, z: -9.4, w: 7.6, h: 0.5, d: 3, id: 'stage', stage: 1 }, { k: 'piano', x: -2.3, z: -9.6, id: 'piano', dare: 'keys' },
       { k: 'man', x: -2.3, z: -8.7, sit: 1, y: 0.4, face: PI, id: 'ivory', shirt: '#e8e0d0', vest: '#9c3f36', skin: '#5f3a28', hat: 'bowler', hatc: '#2c2622', name: 'Ivory' },
       { k: 'drum', x: 1.2, y: 1.55, z: -9.9, r: 0.95, id: 'drum' }, { k: 'man', x: 2.9, z: -9.3, y: 0.5, id: 'tuba', shirt: '#3f6f8f', skin: '#f0b894', mo: 'walrus', horn: 1, size: 1.05, dare: 'tuba', name: 'Gus' },
-      { k: 'sheet', side: 1, x: 4.42, y: 1.9, z: -5.4, w: 2.6, h: 1.9, id: 'sign' }, { k: 'chandelier', x: 0, y: 3.7, z: -6.4, id: 'chandelier', dare: 'chandelier' }, { k: 'table', x: -3.3, z: -5, id: 'table' }, { k: 'man', x: -3.7, z: -5.5, sit: 1, face: 0.9, id: 'widow', shirt: '#2d2a33', skin: '#ecc0a0', hair: '#d9d3c8', gown: 1, name: 'the widow Pike' }, 
+      { k: 'sheet', side: 1, x: 4.42, y: 1.9, z: -5.4, w: 2.6, h: 1.9, id: 'sign' }, { k: 'chandelier', x: 0, y: 3.7, z: -6.4, id: 'chandelier', dare: 'chandelier' }, { k: 'table', x: -3.3, z: -5, id: 'table' }, { k: 'man', x: -3.7, z: -5.5, sit: 1, face: 0.9, id: 'widow', shirt: '#2d2a33', skin: '#ecc0a0', hair: '#d9d3c8', gown: 1, name: 'the widow Pike' },
+      { k: 'counter', x: -3.5, z: -6.95, w: 1.7, d: 0.5, id: 'bar' }, { k: 'man', x: -3.55, z: -7.48, id: 'barkeep', m: { k: 'tend', A: 0.5, T: 8 }, shirt: '#efe3cc', vest: '#a8472f', skin: '#c98a62', hair: '#26201e', name: 'Dot' },
     ],
     shots: [
       { x: 1.4, z: -6.2, R: 0.38, wind: -4 }, { x: 0, z: -8.8, y: 0.5, R: 0.38 }, { x: 1.2, z: -8.5, y: 0.5, R: 0.42, bank: 1, extra: [{ k: 'wall', x: 1.2, z: -7.2, w: 1.9, h: 2.2, id: 'screen', screen: 1 }] },
@@ -76,7 +77,7 @@ export const ROOMS = [
     id: 'car', name: 'Bar Car No. 9', where: 'Somewhere past Tucson', blurb: 'Sixty miles an hour, and the brakes are a rumor.', w: 5.6, d: 11.4, h: 3.6, dots: 0.42, train: 1,
     look: { floor: '#4a3a34', wall: '#2f5d50', trim: '#c98a3a', sky: '#ffc58a', sun: '#ffd8a6', fill: '#5f8a74' },
     things: [
-      { k: 'rug', x: 0, z: -6, w: 1.7, d: 10, c: '#8d3b34' }, { k: 'counter', x: -1.9, z: -9.6, w: 1.5, d: 1.8, id: 'bar' }, { k: 'man', x: -2.35, z: -10.6, id: 'barkeep', shirt: '#efe3cc', vest: '#2b3f5c', skin: '#e0a078', mo: 'thin', name: 'Percy' },
+      { k: 'rug', x: 0, z: -6, w: 1.7, d: 10, c: '#8d3b34' }, { k: 'counter', x: -1.9, z: -9.6, w: 1.5, d: 1.8, id: 'bar' }, { k: 'man', x: -1.95, z: -10.75, id: 'barkeep', m: { k: 'tend', A: 0.5, T: 8 }, shirt: '#efe3cc', vest: '#2b3f5c', skin: '#e0a078', mo: 'thin', name: 'Percy' },
       { k: 'man', x: 2.2, z: -4.6, sit: 1, face: -0.9, id: 'judge', shirt: '#33303a', skin: '#efb793', hat: 'top', hatc: '#211d25', beard: '#cfc8bc', size: 1.05, dare: 'judge', part: 'hat', name: 'the judge' }, { k: 'man', x: -2.2, z: -6.6, sit: 1, face: 0.9, id: 'nun', shirt: '#26262e', skin: '#e9b591', nun: 1, name: 'Sister Agnes' },
       { k: 'bell', x: 1.9, y: 2.75, z: -8.6, id: 'cord', dare: 'cord' }, { k: 'lantern', x: 0, y: 3.4, z: -4 }, { k: 'lantern', x: 0, y: 3.4, z: -7 }, { k: 'lantern', x: 0, y: 3.4, z: -10 },
       { k: 'window', side: -1, x: -2.8, y: 1.9, z: -4.4, w: 1.5, h: 1, train: 1 }, { k: 'window', side: 1, x: 2.8, y: 1.9, z: -7.6, w: 1.5, h: 1, train: 1 }, { k: 'window', side: -1, x: -2.8, y: 1.9, z: -8.4, w: 1.2, h: 1, train: 1 }, { k: 'luggage', x: 2.2, z: -10.6, id: 'luggage' }, { k: 'frame', x: 0.4, y: 2.2, z: -11.35, w: 0.7, h: 0.9, id: 'president', kind: 'president', dare: 'president' },
@@ -95,6 +96,7 @@ export const ROOMS = [
     things: [
       { k: 'rug', x: 0, z: -7, w: 2.2, d: 11.5, c: '#a02f3a' }, { k: 'bunting', x: 0, y: 4.4, z: -13.3, w: 10 },
       { k: 'counter', x: 0, z: -12.1, w: 4.4, id: 'judges', cloth: 1 }, { k: 'man', x: -1.3, z: -12.7, id: 'mayor', shirt: '#2b2b33', vest: '#c9803a', skin: '#f0b48e', hat: 'top', hatc: '#26222a', mo: 'handle', size: 1.08, dare: 'mayor', part: 'hat', name: 'the mayor' }, { k: 'man', x: 0.1, z: -12.7, id: 'lady', shirt: '#4a7f8c', skin: '#8a5636', hair: '#2a1d18', gown: 1, name: 'Mrs. Vance' }, { k: 'man', x: 1.4, z: -12.7, id: 'colonel', shirt: '#7d3a34', skin: '#e9ad88', beard: '#efe9dc', name: 'the colonel' },
+      { k: 'counter', x: -4.3, z: -11.3, w: 1.7, id: 'bar' }, { k: 'man', x: -4.3, z: -11.95, id: 'barkeep', m: { k: 'tend', A: 0.55, T: 9 }, shirt: '#f3ead8', vest: '#a02f3a', skin: '#e6ad86', mo: 'thin', name: 'Fitz' },
       { k: 'post', x: -3.2, z: -5.5, r: 0.2, marble: 1 }, { k: 'post', x: 3.2, z: -5.5, r: 0.2, marble: 1 }, { k: 'post', x: -3.2, z: -9.5, r: 0.2, marble: 1 }, { k: 'post', x: 3.2, z: -9.5, r: 0.2, marble: 1 },
       { k: 'crate', x: 4.3, z: -11.4, w: 0.8, h: 1.2, d: 0.8, id: 'plinth', marble: 1 }, { k: 'cup', x: 4.3, y: 1.2, z: -11.4, id: 'cup', dare: 'cup' }, { k: 'chandelier', x: 0, y: 4.3, z: -8, id: 'chandelier', dare: 'crystal' }, { k: 'sheet', x: -5.2, side: 1, y: 2, z: -6.2, w: 2.6, h: 2.4, id: 'mirror', glass: 1 },
       { k: 'man', x: -4.3, z: -4.4, face: 0.9, id: 'fan1', shirt: '#c9803a', skin: '#e3a57c', hat: 'cowboy', hatc: '#7a4a2b', name: 'a fan' }, { k: 'man', x: 4.3, z: -4.6, face: -0.9, id: 'fan2', shirt: '#4d6fa0', skin: '#7a4a30', hat: 'bowler', hatc: '#3a2a22', name: 'a fan' }, { k: 'man', x: 4.4, z: -7.6, face: -1, id: 'fan3', shirt: '#b8436a', skin: '#efb48e', hair: '#8a3d22', gown: 1, name: 'a fan' },

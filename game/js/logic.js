@@ -9,6 +9,8 @@ export const WEAR = {
   dip: { black: 'Blackstrap', cherry: 'Cherry', mint: 'Mint', peach: 'Peach', grape: 'Grape', gold: 'Gold dust' },
 };
 export const DIP = { black: '#4a2413', cherry: '#a51f2d', mint: '#3f9a78', peach: '#e58a4e', grape: '#6b3b8f', gold: '#e2a92c' };
+export const JUICE = { ...DIP, black: '#a85a14' }; // what flies: thinner than what is in the tin
+export const KEEP = 100; // for the first one on the barkeep, once a round. After that he takes two pinches out of your tin.
 const FREE = { hat: ['cowboy', 'none'], mo: ['brush', 'none'], dip: ['black'] };
 export const dist = (s) => Math.hypot(s.x, s.z);
 
@@ -34,25 +36,25 @@ export class Game {
   owns(kind, id) { return FREE[kind].includes(id) || this.dares.some((d) => DARES[d]?.win === `${kind}:${id}`); }
   put(kind, id) { if (!this.owns(kind, id)) return false; this.wear[kind] = id; return true; }
 
-  start(id, mode = 'round', day = '') { if (!byRoom[id] || !this.open(id) || (mode === 'last' && !this.spurs(id))) return false; this.round = { room: byRoom[id], mode, day, n: 0, t: 0, pinches: mode === 'last' ? 3 : PINCHES, misses: 0, cash: 0, streak: 0, best: 0, ringers: 0, over: '', wait: false }; this.set(); return true; }
+  start(id, mode = 'round', day = '') { if (!byRoom[id] || !this.open(id) || (mode === 'last' && !this.spurs(id))) return false; this.round = { room: byRoom[id], mode, day, n: 0, t: 0, pinches: mode === 'last' ? 3 : PINCHES, misses: 0, cash: 0, streak: 0, best: 0, ringers: 0, over: '', wait: false, kept: 0, clock: 0 }; this.set(); return true; }
   set() { const r = this.round; r.shot = r.mode === 'last' ? lastCall(r.room, r.day, r.n) : r.room.shots[r.n]; r.solid = solids(r.room, r.shot); r.t = 0; r.tries = 0; r.last = null; }
-  tick(dt) { if (this.round && !this.round.wait && !this.round.over) this.round.t += dt; }
+  tick(dt) { const r = this.round; if (r && !r.over) { if (r.wait) r.clock += dt; else r.t += dt; } } // clock is what the barkeep has on top: he never stops for a new spittoon
 
   // Lets go. aim: yaw and pitch in radians, hold in seconds. A stray click is no spit, and too long a hold only wets your chin.
   spit(aim) {
     const r = this.round; if (!r || r.over || r.wait || aim.hold < TAP) return null; if (aim.hold > SPILL) { this.stats.dribbles++; return { kind: 'dribble' }; }
-    const f = fly(r.room, r.shot, { ...aim, at: r.t }, r.solid); f.aim = { ...aim, at: r.t }; f.tags = []; f.pay = 0; r.wait = true; r.tries++; this.stats.spits++; const d = dist(r.shot);
+    for (const c of r.solid) if (c.m?.k === 'tend') c.m = { ...c.m, p: r.clock / c.m.T }; const f = fly(r.room, r.shot, { ...aim, at: r.t }, r.solid); f.aim = { ...aim, at: r.t }; f.tags = []; f.pay = 0; r.wait = true; r.tries++; this.stats.spits++; const d = dist(r.shot);
     if (f.kind === 'in') {
       f.pay = 5 * Math.round(d); const tag = (name, more) => { f.tags.push([name, more]); f.pay += more; };
       if (f.ringer) { r.ringers++; this.stats.ringers++; tag('Dead ringer', f.pay); } if (f.bounces) tag('Off the tin', 30); if (r.shot.m) tag('On the move', 15); if (f.top > 3) tag('Rainmaker', 15); if (f.shave < 0.14) tag('Close shave', 20); if (d >= 9) tag('Long haul', 20);
       r.streak++; if (r.streak > 1) tag(`${r.streak} in a row`, 5 * Math.min(10, r.streak - 1)); r.best = Math.max(r.best, r.streak); r.cash += f.pay; this.stats.cash += f.pay; this.stats.hits++; this.stats.streak = Math.max(this.stats.streak, r.streak); this.stats.far = Math.max(this.stats.far, Math.round(d * 32.8) / 10);
-    } else if (f.dare && !this.dares.includes(f.dare)) { this.dares.push(f.dare); f.free = true; f.pay = 50; r.cash += 50; this.stats.cash += 50; } else { r.misses++; r.pinches--; r.streak = 0; }
+    } else if (f.dare && !this.dares.includes(f.dare)) { this.dares.push(f.dare); f.free = true; f.pay = 50; r.cash += 50; this.stats.cash += 50; } else if (f.who === 'barkeep' && !r.kept) { r.kept = 1; f.free = true; f.keep = 'paid'; f.pay = KEEP; r.cash += KEEP; this.stats.cash += KEEP; } else if (f.who === 'barkeep') { r.kept++; f.keep = 'mad'; r.misses++; r.pinches = Math.max(0, r.pinches - 2); r.streak = 0; } else { r.misses++; r.pinches--; r.streak = 0; }
     r.last = f; return f;
   }
   // After the spit has landed: the next spittoon, the same one again, or the end.
   next() {
-    const r = this.round; if (!r || !r.wait) return ''; r.wait = false; const f = r.last;
-    if (f.kind === 'in') { r.n++; if (r.mode === 'round' && r.n >= SHOTS) return this.finish('won'); this.set(); return 'next'; }
+    const r = this.round; if (!r || !r.wait) return ''; r.wait = false; const f = r.last; r.t += f.t;
+    if (f.kind === 'in') { r.n++; if (r.mode === 'round' && r.n >= SHOTS) return this.finish('won'); r.clock += r.t; this.set(); return 'next'; }
     if (r.pinches <= 0) return this.finish('lost'); return 'again';
   }
   finish(how) {

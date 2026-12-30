@@ -15,6 +15,7 @@ export function offset(m, t) {
   if (!m) return { x: 0, y: 0, z: 0, dir: 0 }; const q = t / m.T + (m.p || 0);
   if (m.k === 'swing') { const a = m.a * Math.sin(TAU * q); return { x: m.L * Math.sin(a), y: m.L * (1 - Math.cos(a)), z: 0, dir: 0, a }; }
   if (m.k === 'walk') { const f = q - Math.floor(q); const u = f < 0.5 ? f * 4 - 1 : 3 - f * 4; const v = m.A * u; return { x: m.z ? 0 : v, y: 0, z: m.z ? v : 0, dir: f < 0.5 ? 1 : -1 }; }
+  if (m.k === 'tend') { const f = q - Math.floor(q); const e = (u) => 2 * u * u * (3 - 2 * u) - 1; const v = m.A * (f < 0.32 ? e(f / 0.32) : f < 0.5 ? 1 : f < 0.82 ? -e((f - 0.5) / 0.32) : -1); return { x: v, y: 0, z: 0, dir: f < 0.32 ? 1 : f >= 0.5 && f < 0.82 ? -1 : 0 }; } // behind the bar: walks over, stands and wipes, walks back
   const v = m.A * Math.sin(TAU * q); return { x: m.z ? 0 : v, y: 0, z: m.z ? v : 0, dir: Math.cos(TAU * q) >= 0 ? 1 : -1 };
 }
 // The sideways push at time t, in numbers of the wind sign: a steady draught, a gust that comes and goes, or a swaying railway car.
