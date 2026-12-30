@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dipshot</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a8372f'/%3E%3Cellipse cx='16' cy='21' rx='9' ry='7' fill='%23dd9018'/%3E%3Cellipse cx='16' cy='13' rx='12' ry='4.5' fill='%23f0b64a'/%3E%3Cellipse cx='16' cy='13' rx='7.5' ry='2.4' fill='%232a130a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js"}}</script>
+</head>
+<body class="title">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="clay" x="-5%" y="-10%" width="110%" height="130%" color-interpolation-filters="sRGB">
+  <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="8" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="7" result="s"/>
+  <feGaussianBlur in="s" stdDeviation="5" result="b"/><feColorMatrix in="b" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="h"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .35 .35 0 0 0" result="g"/><feComposite in="h" in2="g" operator="arithmetic" k2="1" k3=".22" result="z"/>
+  <feDiffuseLighting in="z" surfaceScale="9" diffuseConstant="1.15" lighting-color="#fff3e0" result="d"><feDistantLight azimuth="235" elevation="52"/></feDiffuseLighting><feComposite in="s" in2="d" operator="arithmetic" k1="1.15" k2=".12" result="m"/><feComposite in="m" in2="s" operator="in" result="o"/>
+  <feSpecularLighting in="z" surfaceScale="8" specularConstant=".5" specularExponent="22" lighting-color="#fff" result="p"><feDistantLight azimuth="235" elevation="50"/></feSpecularLighting><feComposite in="p" in2="s" operator="in" result="q"/><feMerge><feMergeNode in="o"/><feMergeNode in="q"/></feMerge></filter></svg>
+<canvas id="view"></canvas>
+<div id="ui">
+  <div id="sign" class="paper"><b id="place"></b><span id="count"></span><div id="tin"></div></div>
+  <div id="money"><b id="cash">$0</b><span id="streak"></span></div>
+  <div id="wind"><i></i><svg viewBox="0 0 120 44"><path d="M8 17h66V5l38 17-38 17V27H8z"/></svg><b></b><span></span></div>
+  <div id="mirror"><i></i></div>
+  <div id="hint"></div>
+  <div id="call"></div>
+  <div id="keys"><button data-act="sound" aria-label="Sound"></button><button data-act="menu">Leave</button></div>
+  <div id="front"><h1 aria-label="Dipshot"></h1><p>There is a spittoon on the far side of the room.<br>You are not walking over there.</p><div class="row" id="frontRow"></div></div>
+  <div id="shade"></div><div id="sheet" class="paper"></div>
+</div>
+<svg id="ring" viewBox="-40 -40 80 80" aria-hidden="true"><circle class="bg" r="27"/><path class="red"/><path class="full"/><path class="mark"/><circle class="dot" r="3"/></svg>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
