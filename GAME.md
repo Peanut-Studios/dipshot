@@ -26,6 +26,8 @@ What you may know before you let go:
 | The Grand Chaw | everything, and one on a rope |
 
 - Dares: 18 things in the rooms you are not supposed to spit on. The first time is free, pays $50 and gives the barber something new to put on your face.
+- Everything in the bar stops the spit, lamps included. Only rugs and little flags do not.
+- Every saloon has a barkeep who walks along the bar and wipes it. The first time you hit him in a round is free and pays $100. After that he has had enough: each hit costs two pinches.
 - Last Call: one saloon, three pinches, a sequence that is the same for everybody that day and gets harder until you are out.
 - Money is a score. Nothing is bought.
 
@@ -35,7 +37,7 @@ What you may know before you let go:
 - A miss takes about two seconds until you can go again.
 
 ## Look and sound
-A clay stop motion film. Rooms and people are modelled in code with thumbprints in the surface and move at 12 poses a second, while the spit flies smoothly. Your own face is in a shaving mirror, and its cheeks are the power meter. All sound is made in code. Two tunes in the public domain on a saloon piano.
+A clay stop motion film. Rooms and people are modelled in code with thumbprints in the surface and move at 12 poses a second, while the spit flies smoothly and your face follows the mouse smoothly. Spit is thin, amber and wet and breaks into drops: never one brown lump. Your own face is in a shaving mirror, and its cheeks are the power meter. All sound is made in code. Two tunes in the public domain on a saloon piano.
 
 ## Not in it
 Upgrades, shops, luck, online boards, more verbs.
